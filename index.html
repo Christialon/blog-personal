@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Personal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar_logo">
+      <!-- Si tienes static/logo.jpg descomenta la siguiente línea -->
+      <!-- <img src="{{ url_for('static', filename='logo.jpg') }}" alt="Logo del blog"> -->
+      <span>MiBlog</span>
+    </div>
+    <nav>
+      <ul class="navbar_navegacion">
+        <li class="navbar_navegacion_item"><a href="#recientes" class="navbar_link">Recientes</a></li>
+        <li class="navbar_navegacion_item"><a href="#formulario" class="navbar_link">Nueva entrada</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section id="formulario">
+      <h2>Agrega una nueva entrada</h2>
+      <form class="form" method="POST" action="{{ url_for('home') }}">
+        <p class="form_input">
+          <label for="titulo" class="form_label">Título:</label>
+          <input type="text" name="titulo" id="titulo" class="title" required>
+        </p>
+
+        <p class="form_input">
+          <label for="contenido" class="form_label">Contenido:</label>
+          <textarea name="contenido" id="contenido" rows="5" class="form_textarea" required></textarea>
+        </p>
+
+        <button type="submit" class="form_submit">Agregar</button>
+      </form>
+    </section>
+
+    <section id="recientes">
+      <h2>Post Recientes</h2>
+
+      {% if entradas %}
+        {% for entrada in entradas|reverse %}
+          <article class="entry">
+            <div class="entry_header">
+              <h3 class="entry_title">{{ entrada.titulo }}</h3>
+              <time datetime="{{ entrada.fecha }}" class="entry_date">{{ entrada.fecha }}</time>
+            </div>
+            <p class="entry_content">{{ entrada.contenido }}</p>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="entry_empty">Todavía no hay entradas publicadas.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer_content">
+      <section class="left">
+        <span class="footer_item">Blog Personal con Flask</span>
+      </section>
+      <section class="right">
+        <a href="#recientes" class="footer_item">Recientes</a>
+        <a href="#formulario" class="footer_item">Nueva entrada</a>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>
